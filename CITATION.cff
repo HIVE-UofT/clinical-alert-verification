@@ -4,8 +4,8 @@ title: "Same Model, Same Patient, Different Alerts: Detecting Numerical Changes 
 type: software
 license: MIT
 repository-code: "https://github.com/HIVE-UofT/clinical-alert-verification"
-version: "1.0.0"
-doi: "10.5281/zenodo.25701146"
+version: "1.0.1"
+doi: "10.5281/zenodo.25705572"
 authors:
   - family-names: Yang
     given-names: Laurence
