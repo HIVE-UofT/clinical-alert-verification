@@ -12,7 +12,7 @@ s = (
     .set_index("wire")
     .loc[choose]
 )
-h = pd.read_csv(base.parent / "extension/results/summary.csv")
+h = pd.read_csv(base.parent / "hummingbird/results/summary.csv")
 h = h[(h.data == "All") & (h.model == "All") & (h.t == 0.5)]
 assert len(h) == 1
 s = pd.concat([s, h.assign(wire="hummingbird").set_index("wire")], join="inner")

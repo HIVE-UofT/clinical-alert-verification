@@ -24,7 +24,7 @@ from pypmml.base import PMMLContext
 
 BASE = Path(__file__).resolve().parent
 
-from score_exports import checked, groups, compare, onnx
+from score_exports import checked, groups, onnx
 
 PLACES = (4, 6, 8, 10, 12, 15)
 
@@ -112,7 +112,7 @@ def main():
     with ZipFile(BASE / "predictions.zip", "w") as z:
         for name in sorted(results):
             z.writestr(ZipInfo(name), results[name], compress_type=ZIP_DEFLATED)
-    print("Generated predictions for 240 CART fits. Run complete.py to verify the scores.")
+    print("Generated predictions for 240 CART fits.")
 
 
 if __name__ == "__main__":

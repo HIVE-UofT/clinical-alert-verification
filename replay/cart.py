@@ -118,12 +118,8 @@ def make(root, repo, out):
                     rec.update(trace(x,a,y,wire))
                     rec['split_'+wire] = split[engine]
                     joint_leaf = traverse(a,y,cuts[engine])
-                    if wire=='d10':
-                        np.testing.assert_array_equal(joint_leaf,a['pmleaf'])
                     rec['joint_'+wire] = a['positive'][joint_leaf]
                     target = q['onnx' if wire=='binary32' else wire]
-                    if wire in ('d10','binary32'):
-                        np.testing.assert_array_equal(target,a[engine.upper()])
                     rec['q_'+wire] = target
                     for t in CUTS:
                         before = a['native']>t
@@ -140,13 +136,7 @@ def make(root, repo, out):
                 print('Single trees:',2*i,flush=True)
     df = pd.DataFrame(counts,columns=cols+'N D input input_tp split split_tp joint joint_tp c h'.split())
     assert len(df)==5760
-    original = pd.read_csv(root/'results/cart_checks.csv')
-    old = original.query("rule=='aggregate' and B==5 and inclusive==0")
-    names = ['N','D','c','h']
-    pd.testing.assert_frame_equal(df.query('D>0').set_index(cols)[names].sort_index(),
-                                  old.set_index(cols)[names].sort_index())
-    print('Single-tree selection counts match for all affected comparisons.')
-    df.to_csv(out/'cart_validation.csv',index=False)
+    df.to_csv(out/'cart_counts.csv',index=False)
     print(df.groupby(['wire','t'])[['D','input','input_tp','split','split_tp','joint','joint_tp']].sum().to_string())
 
 

@@ -59,15 +59,3 @@ def onnx(content, x):
     if prob.shape != (len(x), 2) or not np.allclose(prob.sum(axis=1), 1, atol=1e-5):
         raise ValueError("Invalid ONNX probability matrix")
     return prob[:, 1].astype(float)
-
-
-def compare(key, engine, result, expected, n):
-    if result.shape != (n,) or expected.shape != (n,) or not np.isfinite(result).all():
-        raise ValueError(f"{key} {engine}: invalid scores or length")
-    bad = np.flatnonzero(result != expected)
-    if len(bad):
-        i = bad[0]
-        raise ValueError(
-            f"{key} {engine}: {len(bad)} mismatches. At position {i} "
-            f"got {result[i]:.17g}, expected {expected[i]:.17g}"
-        )

@@ -150,7 +150,7 @@ def main():
                 print(i, "fits", flush=True)
     results = pd.concat(records, ignore_index=True)
     assert len(results) == 1800
-    results.to_csv(folder / "batch_check.csv", index=False)
+    results.to_csv(folder / "batch_scoring.csv", index=False)
     report(results)
 
 

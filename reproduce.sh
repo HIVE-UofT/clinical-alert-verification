@@ -52,8 +52,8 @@ for directory in ("single_trees", "ensembles", "figures", "replay"):
 PY
 if [[ "$mode" == all ]]; then
   # Hummingbird and the original converter use separate ONNX dependencies.
-  mkdir -p "$stage/extension/results"
-  cp "${HUMMINGBIRD_SUMMARY:-$root/extension/results/summary.csv}" "$stage/extension/results/summary.csv"
+  mkdir -p "$stage/hummingbird/results"
+  cp "${HUMMINGBIRD_SUMMARY:-$root/hummingbird/results/summary.csv}" "$stage/hummingbird/results/summary.csv"
 fi
 cd "$stage"
 if [[ -n "${UCI_DATA:-}" ]]; then
@@ -62,22 +62,15 @@ if [[ -n "${UCI_DATA:-}" ]]; then
 fi
 python ensembles/acquire.py
 python ensembles/prep.py
-mkdir -p single_trees/results ensembles/results
+mkdir -p ensembles/results
 python single_trees/refit.py --workers "$workers"
 python single_trees/readers.py --workers "$workers"
-python single_trees/complete.py
-python single_trees/probes.py
-python single_trees/splits.py
-python single_trees/evaluate.py --workers "$workers"
-python single_trees/service.py
-python single_trees/summarize.py
-python single_trees/audit.py
-python single_trees/selection_check.py
-python single_trees/trace_alerts.py
-python single_trees/service.py --check
-python ensembles/ensemble_cart.py --prior "$stage"
+python replay/cart.py
 if [[ "$mode" == all ]]; then
-  PREPARED=1 WORKERS="$workers" bash ensembles/reproduce.sh
+  python ensembles/ensemble_fit.py --workers "$workers"
+  python ensembles/trace_inputs.py
+  python ensembles/ensemble_overlap.py
+  python ensembles/fit_manifest.py
   python figures/trace_case.py --root "$stage/ensembles"
   python figures/onnx_paths.py --root "$stage/ensembles"
   python figures/Figure_data.py

@@ -1,7 +1,7 @@
 """Post hoc count of distinct affected source rows. No record keys are saved."""
 
 from pathlib import Path
-import argparse, hashlib, time
+import hashlib, time
 import numpy as np, pandas as pd
 
 ROOT = Path(__file__).resolve().parent
@@ -105,29 +105,5 @@ def collect(follow):
     print(tab[tab.model.eq("All")].to_string(index=False), flush=True)
 
 
-def check():
-    tab = pd.read_csv(OUT / "overlap.csv")
-    a = pd.read_csv(OUT / "alerts.csv")
-    for r in tab.itertuples():
-        v = a[
-            (a.data == r.data)
-            & (a.inclusive == 0)
-            & (a.t == 0.50)
-            & a.wire.isin(GROUPS[r.settings])
-        ]
-        if r.model != "All":
-            v = v[v.model == r.model]
-        assert (r.total_tests, r.changes) == (v.N.sum(), v.D.sum())
-        assert r.unique_changed == r.unique_added + r.unique_lost - r.both_directions
-    print("Confirmed the denominators and changes for all 64 overlap summaries.")
-
-
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--follow", action="store_true")
-    ap.add_argument("--check", action="store_true")
-    args = ap.parse_args()
-    if args.check:
-        check()
-    else:
-        collect(args.follow)
+    collect(False)

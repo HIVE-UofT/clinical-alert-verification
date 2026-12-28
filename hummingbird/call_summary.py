@@ -13,4 +13,4 @@ if __name__=="__main__":
     import sys
     from pathlib import Path
     folder = Path(sys.argv[1])/'results'
-    summarize(pd.read_csv(folder/'batch_check.csv',float_precision='round_trip')).to_csv(folder/'call_summary.csv',index=False)
+    summarize(pd.read_csv(folder/'batch_scoring.csv',float_precision='round_trip')).to_csv(folder/'call_summary.csv',index=False)

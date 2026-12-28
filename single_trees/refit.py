@@ -43,7 +43,6 @@ def fit(meta):
     from sklearn.tree import DecisionTreeClassifier
     from sklearn2pmml.pipeline import PMMLPipeline
     from skl2onnx import to_onnx
-    from coverage_rules import coverage, structural
 
     short = f"{meta['data']}_{meta['seed']}"
     stem = f"{short}_std_{meta['model']}"
@@ -57,9 +56,7 @@ def fit(meta):
     pipe = PMMLPipeline([("model", tree)]).fit(train, pd.Series(y, name="label"))
     assert list(tree.classes_) == [0, 1]
     t = tree.tree_
-    split, visits = structural(tree, frame)
     leaf = tree.apply(frame)
-    distinct, edge = coverage(visits, leaf)
     arrays = dict(
         left=t.children_left,
         right=t.children_right,
@@ -68,9 +65,6 @@ def fit(meta):
         positive=t.value[:, 0, 1],
         native=tree.predict_proba(frame)[:, 1],
         leaf=leaf,
-        distinct=distinct,
-        edge=edge,
-        split=split,
     )
     buf = io.BytesIO()
     np.savez_compressed(buf, **arrays)

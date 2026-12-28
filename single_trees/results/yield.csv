@@ -1,6 +1,0 @@
-rule,affected,hits,changes,available,median
-aware,66,66,140,16786,1.5
-combined,66,66,1286,16786,20.0
-distance,66,66,2400,16786,40.0
-random,66,34,77,16786,1.0
-split,66,39,77,16786,1.0

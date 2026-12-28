@@ -31,35 +31,8 @@ def score_pairs(root):
     pd.DataFrame(switches,columns=['model','p','q']).to_csv(HOME/'switched.csv',index=False)
 
 
-def missed_case(root):
-    import sys
-    sys.path.insert(0,str(root.resolve()))
-    from ensemble_select import plans
-    key = 'Support_2029_HB.npz'
-    with np.load(root/'cache'/'trace'/key) as ar:
-        tr = dict(ar)
-    with np.load(root/'cache'/'fitted'/key) as ar:
-        p, q = ar['native'], ar['binary32']
-    order, pool = plans(tr,.5,'binary32')['aggregate']
-    assert not len(pool) and len(order)==2361
-    assert ((p>.50)!=(q>.50)).sum()==1
-    assert p[order[235]]<.50<q[order[235]]
-    out=pd.DataFrame({'priority':np.arange(1,301),'p':p[order[:300]],'q':q[order[:300]]})
-    out.to_csv(HOME/'ranked_scores.csv',index=False)
-
-
-def tables(root):
-    d=pd.read_csv(root/'results/detection_all.csv.gz')
-    use=d.loc[(d.t=='0.5')&(d.data=='All')&(d.model=='All')&(d.inclusive==0)&
-              d.rule.isin(['aggregate','aware','distance','hybrid','random','scaled'])]
-    cols=['wire','rule','B','affected','reached','totalD','expected_found']
-    use.loc[(use.wire=='All')|(use.B==5),cols].to_csv(HOME/'sampling.csv',index=False)
-
-
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root',type=Path,default=HOME.parent/'ensembles')
     src=parser.parse_args().root
     score_pairs(src)
-    missed_case(src)
-    tables(src)

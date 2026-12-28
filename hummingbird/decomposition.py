@@ -121,7 +121,7 @@ def summarize(frame):
 
 if __name__ == "__main__":
     result = pd.DataFrame(summarize(load_checked()))
-    output = Path(os.environ["BASE_RUN"]) / "extension/results/decomposition.csv"
+    output = Path(os.environ["BASE_RUN"]) / "hummingbird/results/decomposition.csv"
     output.parent.mkdir(exist_ok=True)
     result.to_csv(output, index=False)
     print(
