@@ -1,0 +1,38 @@
+Numerical replay
+The selection rules were defined using the PMML and ONNX comparisons before
+testing JPMML-Evaluator and Treelite. These implementations share the same
+patients, fitted models and partitions. The analysis was not preregistered.
+
+Core contrast: ranked flags (source) vs replacing only the first replay signal
+with joint input and stored split replay (joint). Keep output/accumulation reservations
+for ONNX only, the same near flags, fixed permutation 2027 and test order, and the
+same 80 percent quota with uniform residual draws. Also test split only. Secondary:
+prioritize all predicted crossings by source score distance before other reservations
+(input_all and joint_all). Compare closest scores at full B, equal quota and random.
+The no-change reference is the native calculation. Replay holds source leaf outputs,
+intercepts and aggregation fixed. Use stored split literals aligned with source trees.
+For binary32 ONNX use stored thresholds. For PyPMML replay use decoded JSON values
+and decimal literals as doubles. Separate counterfactual: for float fields round
+both quantities to binary32 (also compare with no JSON step). No assumption this is
+the sole numerical mechanism. No knowledge of target scores in record selection.
+
+Original 360 ensemble fits, 240 single trees, four datasets, all eight settings.
+Primary strict 0.50, secondary 0.20 and 0.35. Report B=5,50. Separate reference
+settings d10/binary32 from precision stress tests. Candidate crossings, overlap with
+actual alert changes and missed changes. Probability of finding at least one change
+and expected recovery under each selector. Keep all unaffected fit-settings.
+
+New implementations: 360 ensembles, no new patients. JPMML-Evaluator 1.7.9
+(jpmml-evaluator 0.18.0), same PMML and d10 JSON values, with direct prepared
+inputs as a separate control. Use PMML field types (float for RF/GB, double for HB)
+for input and split replay. Include original d10 untyped selector as reference.
+Treelite 4.8.1 import from sklearn, serialize/reload, GTIL, full double inputs and
+inputs pre-rounded to single, plus half to single stress. Effective values widened to
+double. For both new implementations keep the source rule with the declared input
+representation. Check alignment and disclose import failures or invalid scores.
+Where no changes occur the conditional detection rate is undefined.
+
+Cost: ORT CPU binary32 on first five fit seeds of each family and dataset. Compare
+five and fifty requests with full scoring and give the per-request crossover under
+a serial latency model. Measure local preparation, targeted service, and batch costs.
+Unit tests and timings are engineering controls only.

@@ -1,0 +1,30 @@
+Hummingbird implementation test
+The datasets, partition results and converter code informed the choice of
+implementation. The main selection rules were fixed before scoring these
+records with Hummingbird. This analysis was not preregistered.
+
+Single new path: Hummingbird-ML 0.4.12 -> PyTorch 2.9.1 CPU, tree_trav,
+binary32 input, threshold tensors and tree operations. Use all 360 ensemble
+fits (four datasets x 30 original partitions x RF, GB and histogram GB).
+No additional tuning, alteration of the installed scoring libraries or injected
+faults. Score one test matrix per model with predict_proba, positive column
+widened to double, strict >. Report any exclusions, invalid results, unsupported
+structure or semantic deviations, including non-rounding substitutions.
+
+For each model check stored topology, feature, comparator, node alignment and
+precision. Precompute input, split and joint signals using stored internal
+thresholds, fixed source leaf values and aggregation. Input means binary32
+features with source thresholds, split means source-effective features with
+stored thresholds. Compare using unchanged ranking.rank with a new wire
+identifier 'torch32' (no ONNX-specific extra reservations), standard 80% priority
+quota plus uniform residual, full-budget and quota closest, uniform random and
+all-candidate variants. Primary endpoint at .50 and 5 queries: number of affected
+fit comparisons reaching conditional detection probability >= .95. Report
+paired wins and losses (joint versus input), candidate overlap and micro-averaged
+expected recovery. Also evaluate .20 and .35, budget 50 and model breakdown.
+Secondary: reuse the binary32 output reservations in both replay rules to
+assess dependence on including these signals. Preserve all matched comparisons
+including cases with no changes. Separately flag non-nearest split conversions
+and leaf substitutions as indicated by the converter, if present. Report results
+regardless of the direction of the comparison. This tests an additional
+implementation on previously studied data, not an independent patient population.

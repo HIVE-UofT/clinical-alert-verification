@@ -1,0 +1,18 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "platform": "Linux x86_64",
+  "ort": "1.23.2",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "sklearn": "1.8.0",
+  "onnx": "1.20.1",
+  "python": "3.12.16",
+  "settings": "CPU, single-threaded inference, binary32, strict 0.50, seeds 2028-2032",
+  "repetitions": 3,
+  "http_control": 50,
+  "clock": "perf_counter_ns",
+  "setup": "One-time matrix and model loading and ORT session creation reported separately. Prepared numeric records. Excludes training, preprocessing, compilation and warmup.",
+  "protocol": "Median of three warmed repetitions for each fit and budget, then median across fits. Charge the timed native prediction to every method. A source trace is charged in full to each source and joint run. Joint additionally includes file read, split alignment and replay. Each rule ranks independently. Costs of repeated phases are counted once per verification. Channels share preparation and selections.",
+  "endpoints": "Actual local batch, local sequential and loopback HTTP for every selection. Actual exhaustive direct batch and sequential ORT. Project exhaustive sequential HTTP from 50 uniform test requests per fit and repetition. Keep-alive HTTP/1.1, one record at a time. No imposed delay. No early stopping.",
+  "threshold": "Break-even microseconds per record = 1000 times additional preparation milliseconds / (N - B). This linear model assumes common per-record cost with sequential access. The two approaches do not have equivalent coverage."
+}

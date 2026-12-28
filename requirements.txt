@@ -1,0 +1,3 @@
+-r ensembles/requirements.txt
+treelite==4.8.1
+jpmml-evaluator==0.18.0

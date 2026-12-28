@@ -1,0 +1,17 @@
+dill==0.4.1
+joblib==1.5.3
+jpype1==1.8.1
+lxml==6.1.1
+numpy==2.3.5
+onnx==1.20.1
+onnxruntime==1.23.2
+pandas==2.2.3
+protobuf==6.33.2
+py4j==0.10.9.9
+pypmml==1.5.8
+scikit-learn==1.8.0
+scipy==1.17.0
+skl2onnx==1.20.0
+sklearn2pmml==0.133.1
+threadpoolctl==3.6.0
+ml_dtypes==0.7.0
