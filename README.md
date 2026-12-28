@@ -1,6 +1,6 @@
 # Same Model, Same Patient, Different Alerts: Detecting Numerical Changes After Clinical Model Export
 
-[![DOI](https://zenodo.org/badge/1514404295.svg)](https://zenodo.org/badge/latestdoi/1514404295)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25705572.svg)](https://doi.org/10.5281/zenodo.25705572)
 
 Can five test records reveal a change in patient alerts after model export? We tested 240 decision trees and 360 ensembles on four public clinical datasets.
 
