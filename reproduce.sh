@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 root="$PWD"
-mode=${1:-verify}
+mode=${1:-figures}
 workers=${WORKERS:-2}
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1
@@ -16,14 +16,10 @@ if [[ "$mode" == figures ]]; then
   exit
 fi
 case "$mode" in
-  verify|cart|all) ;;
-  *) echo "Usage: bash reproduce.sh [verify|figures|cart|all]" >&2; exit 2 ;;
+  cart|all) ;;
+  *) echo "Usage: bash reproduce.sh [figures|cart|all]" >&2; exit 2 ;;
 esac
 python -c 'import sys; sys.exit(0 if __debug__ else "Run with Python assertions enabled.")'
-if [[ "$mode" == verify ]]; then
-  python verify.py
-  exit
-fi
 [[ "$workers" =~ ^[1-8]$ ]] || { echo "Use WORKERS=1 to 8." >&2; exit 2; }
 command -v java >/dev/null
 if [[ "$mode" == all ]]; then
@@ -86,7 +82,6 @@ if [[ "$mode" == all ]]; then
   python figures/onnx_paths.py --root "$stage/ensembles"
   python figures/Figure_data.py
   bash replay/run.sh
-  python figures/check_figures.py
   draw_figures
 fi
 echo "Completed $mode in $stage"

@@ -1,26 +1,20 @@
 # Reproducing the results
 
-## Check the results without downloading data
+## Redraw the figures
 
-Use Linux and Python 3.12. The quick check needs only NumPy and pandas. The figure scripts use R with Cairo graphics. Run these commands in the repository root.
+From the repository root, run `bash reproduce.sh` with R and Cairo graphics installed. This writes `figures/Figure1.pdf` and `figures/Figure2.pdf` from the included CSV files. No patient records or Python environment are needed.
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install numpy==2.3.5 pandas==2.2.3
-bash reproduce.sh verify
-bash reproduce.sh figures
-```
-
-The first check validates the released table digests and recalculates affected fits, detection counts and expected recoveries from fit-level results. It also checks the reported totals and the aggregate follow-up calls. The second command writes Figure1.pdf and Figure2.pdf under figures/. The public plot uses crossing counts grouped at three decimal places with direction preserved. Two illustrative score paths are rounded to four places. Full runs draw the figures from locally generated scores. Rounding is used for display only.
+The public plot uses crossing counts grouped at three decimal places with direction preserved. Two illustrative score paths are rounded to four places. Full runs draw the figures from locally generated scores. Rounding is used for display only.
 
 ## Rebuild the experiments
 
 Read [the data sources and terms](DATA_SOURCES.md) first. The full run downloads four UCI files and checks each SHA-256 digest. To use local copies instead, set UCI_DATA to the absolute path of the directory containing 17.zip, 45.zip, 296.zip and data.csv. Each run creates a new working directory under runs/. Keep this directory private. Allow several GB of free space.
 
-The reference environment used Linux x86-64, OpenJDK 21, g++ with C++17, Python 3.12 and R 4.5 with Cairo. The local scoring tests use loopback networking. Use the environment created above.
+The reference environment used Linux x86-64, OpenJDK 21, g++ with C++17, Python 3.12 and R 4.5 with Cairo. The local scoring tests use loopback networking.
 
 ```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
 WORKERS=2 bash reproduce.sh all
 ```
@@ -43,4 +37,4 @@ For the additional comparison with ONNX, export BASE_RUN as the absolute path pr
 
 In replay/results/summary.csv and extension/results/summary.csv, D counts alert changes across repeated test partitions. Columns ending in P count affected comparisons with a detection probability of at least 0.95. Columns ending in E sum the expected number of changes found. Divide this sum by D to estimate recovery when D is positive. Source denotes input replay.
 
-The protocol files describe the comparisons. Checksum files cover this distribution. They do not establish when an analysis was planned.
+The protocol files describe the comparisons.
