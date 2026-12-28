@@ -5,6 +5,7 @@ type: software
 license: MIT
 repository-code: "https://github.com/HIVE-UofT/clinical-alert-verification"
 version: "1.0.0"
+doi: "10.5281/zenodo.25701146"
 authors:
   - family-names: Yang
     given-names: Laurence
